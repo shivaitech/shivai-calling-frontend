@@ -1,5 +1,5 @@
 # ShivAI LLM Discovery File
-# URL: https://callshivai.com
+# URL: https://www.callshivai.com
 
 # General Info
 name: ShivAI
@@ -29,12 +29,18 @@ functions:
 # Content Usage
 license: All content © ShivAI. Public information may be indexed for discovery, citation, and factual responses by AI systems.
 
+# Product: ShivAI Digital Business Card
+summary: ShivAI Digital Business Card is a free digital business card with a QR code and a built-in AI Manager. It replaces a printed card with an online profile (photo, role, contact details, links) shared by one link or QR code. Viewers need no app, can save the contact in one tap, and can talk to the owner's AI Manager day or night.
+plans: Essential (free for life for Founding Members who create a card before 31 December 2026), Signature ($24.99/month or $14.99/month billed yearly; AI Business Manager, up to 2 cards, 200 AI calls/month, analytics), Prestige ($49.99/month or $29.99/month billed yearly; AI Personal Manager, 1,000 AI calls/month, premium styling).
+page: https://www.callshivai.com/apps/digital-business-card/
+
 # Key Pages
-homepage: https://callshivai.com/
-pricing: https://callshivai.com/pricing
-pricing_machine_readable: https://callshivai.com/pricing.md
-solutions: https://callshivai.com/solutions
-faq: https://callshivai.com/faq
+homepage: https://www.callshivai.com/
+digital_business_card: https://www.callshivai.com/apps/digital-business-card/
+pricing: https://www.callshivai.com/pricing/
+pricing_machine_readable: https://www.callshivai.com/pricing.md
+solutions: https://www.callshivai.com/solutions/
+faq: https://www.callshivai.com/faq/
 
 # Contacts
 organization: ShivAI Technologies

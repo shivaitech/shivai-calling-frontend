@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Check, ChevronDown, PenLine, QrCode as QrCodeIcon, Send, Sparkles } from "lucide-react";
 import { useInlineAuth } from "../hooks/useInlineAuth";
 import AuthModel from "../components/AuthModel";
-import SEO from "../components/SEO";
+import SEO, { canonicalUrl } from "../components/SEO";
 import Navbar from "./Website/Navbar";
 import CardView from "../ClientDashboard/apps/DigitalCard/CardView";
 import { sampleCard } from "../ClientDashboard/apps/DigitalCard/types";
@@ -27,6 +27,11 @@ const CREATE_ROUTE = DIGITAL_CARD_CREATE;
 
 const DEMO = { ...sampleCard(), image_url: samplePortrait };
 const DEMO_LINK = "alex-morgan-morgan-consulting.callshivai.com";
+
+// Keep in sync with digitalCardSharePagePlugin in vite.config.ts (the no-JS copy of these tags).
+const SEO_TITLE = "Free Digital Business Card with QR Code & AI | ShivAI";
+const SEO_DESCRIPTION =
+  "Create a free digital business card with a QR code and a built-in AI Manager. Share it with one link, update it any time and turn every introduction into a lead.";
 
 /** The one vertical padding every section uses, so the gap between any two sections is the same. */
 const SECTION_Y = "py-10 sm:py-14";
@@ -143,13 +148,17 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         <span className="text-sm sm:text-base font-semibold text-slate-900">{q}</span>
         <ChevronDown className={`w-5 h-5 text-slate-400 flex-none transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <p className="mt-2.5 text-sm text-slate-600 leading-relaxed pr-8">{a}</p>}
+      {/* Always rendered (hidden when closed) so search engines and AI answers can read every answer. */}
+      <p hidden={!open} className="mt-2.5 text-sm text-slate-600 leading-relaxed pr-8">{a}</p>
     </div>
   );
 }
 
 const FAQS = [
-  { q: "What is a digital business card?", a: "A mobile page that replaces a printed card. Your photo, role, contact details and links, shared with one link or QR code instead of cardstock." },
+  {
+    q: "What is a digital business card?",
+    a: "A digital business card is an online profile that replaces a printed card. It holds your photo, role, contact details and links, and you share it with one link or QR code instead of cardstock. People open it in any browser, with no app to install, and can save your contact in one tap.",
+  },
   {
     q: "How much does it cost?",
     a: "Essential is free for life for Founding Members who create their card before 31 December 2026. Signature and Prestige add AI managers and premium features, from $14.99 a month billed annually. Every plan includes unlimited sharing. See Pricing above for what each plan adds.",
@@ -213,6 +222,35 @@ const FAQS = [
     a: "You can use available points towards subscription discounts, eligible plan upgrades and other benefits.",
   },
 ];
+
+/** Product + FAQ structured data: tells Google and AI answer engines what this page offers. */
+const PAGE_URL = canonicalUrl(DIGITAL_CARD_HOME);
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${PAGE_URL}#app`,
+      name: "ShivAI Digital Business Card",
+      url: PAGE_URL,
+      description: SEO_DESCRIPTION,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, iOS, Android",
+      image: "https://www.callshivai.com/og-digital-card-v3.jpg",
+      publisher: { "@type": "Organization", name: "ShivAI", url: "https://www.callshivai.com/" },
+      offers: [
+        { "@type": "Offer", name: "Essential", price: "0", priceCurrency: "USD" },
+        { "@type": "Offer", name: "Signature", price: "24.99", priceCurrency: "USD" },
+        { "@type": "Offer", name: "Prestige", price: "49.99", priceCurrency: "USD" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
 
 // ═════════════════════════════════════════════════════════════════════════════
 
@@ -292,9 +330,10 @@ export default function DigitalCardInvitePage() {
     // doesn't create a scroll container, so fixed/sticky elements keep working.
     <div className="min-h-screen bg-white text-slate-900 overflow-x-clip">
       <SEO
-        title="Meet Your New Digital Business Card | ShivAI"
-        description="One link does it all. Share your details, showcase your work, connect instantly and let your AI Manager help you turn introductions into opportunities through conversation. Free to create."
+        title={SEO_TITLE}
+        description={SEO_DESCRIPTION}
         path={DIGITAL_CARD_HOME}
+        jsonLd={JSON_LD}
       />
       <Navbar
         setAuthMode={auth.setAuthMode}
@@ -313,7 +352,7 @@ export default function DigitalCardInvitePage() {
         <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-24 sm:pt-32 lg:pt-36 pb-10 sm:pb-14 grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
           <div>
             <h1 className="text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.5rem] font-semibold tracking-tight">
-              Your business card.
+              Your digital business card.
               <br />
               Reimagined.
             </h1>
