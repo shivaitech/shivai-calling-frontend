@@ -73,16 +73,21 @@ function versionFilePlugin(): Plugin {
 function digitalCardSharePagePlugin(): Plugin {
   const site = "https://www.callshivai.com";
   const pagePaths = [DIGITAL_CARD_HOME, "/digital-card"];
-  const title = "Meet Your New Digital Business Card | ShivAI";
+  // Keep in sync with SEO_TITLE / SEO_DESCRIPTION in src/pages/DigitalCardInvitePage.tsx.
+  const title = "Free Digital Business Card with QR Code & AI | ShivAI";
   const description =
-    "One link does it all. Share your details, showcase your work, connect instantly and let your AI Manager help you turn introductions into opportunities through conversation. Free to create.";
+    "Create a free digital business card with a QR code and a built-in AI Manager. Share it with one link, update it any time and turn every introduction into a lead.";
+  // Trailing slash: the host 301s "/path" to "/path/". Both addresses name this one page,
+  // so Google folds the old /digital-card result into it.
+  const pageUrl = `${site}${DIGITAL_CARD_HOME}/`;
   // Versioned name: changing the picture behind an old URL leaves stale previews in WhatsApp's cache.
   const image = `${site}/og-digital-card-v3.jpg`;
   const tags = [
+    `<link data-static-og rel="canonical" href="${pageUrl}" />`,
     `<meta data-static-og name="description" content="${description}" />`,
     `<meta data-static-og property="og:type" content="website" />`,
     `<meta data-static-og property="og:site_name" content="ShivAI" />`,
-    `<meta data-static-og property="og:url" content="${site}${DIGITAL_CARD_HOME}" />`,
+    `<meta data-static-og property="og:url" content="${pageUrl}" />`,
     `<meta data-static-og property="og:title" content="${title}" />`,
     `<meta data-static-og property="og:description" content="${description}" />`,
     `<meta data-static-og property="og:image" content="${image}" />`,
@@ -117,9 +122,29 @@ function digitalCardSharePagePlugin(): Plugin {
   };
 }
 
+// The CDN answers any path that isn't a real file with HTTP 404 (the app still renders, but
+// Google drops 404 pages from search). A real <route>/index.html makes these marketing pages
+// answer 200. Same app shell; each page sets its own title/canonical once React loads.
+function indexablePageFoldersPlugin(): Plugin {
+  const routes = ["/pricing", "/faq", "/solutions"];
+  return {
+    name: "indexable-page-folders",
+    apply: "build",
+    closeBundle() {
+      const outDir = path.resolve(__dirname, "dist");
+      const html = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+      for (const r of routes) {
+        const dir = path.join(outDir, ...r.split("/").filter(Boolean));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), html);
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), landingPreviewRoute(), landingPreviewSections(), versionFilePlugin(), digitalCardSharePagePlugin()],
+  plugins: [react(), landingPreviewRoute(), landingPreviewSections(), versionFilePlugin(), digitalCardSharePagePlugin(), indexablePageFoldersPlugin()],
   optimizeDeps: {
     include: ["lucide-react"],
   },

@@ -8,13 +8,19 @@ interface SEOProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const SITE_URL = "https://callshivai.com";
+// Must be www: the bare callshivai.com host only redirects "/", so a bare-domain canonical
+// for any other page points Google at a 404 and the page can't be indexed.
+const SITE_URL = "https://www.callshivai.com";
 // 1600×900 share banner (≈150 KB — WhatsApp ignores preview images over ~300 KB).
-// Must be on www: the bare callshivai.com host only redirects "/".
 const OG_IMAGE = "https://www.callshivai.com/og-shivai.jpg";
 
+/** The host 301s every "/path" to "/path/", so the canonical names the final address. */
+export function canonicalUrl(path: string) {
+  return `${SITE_URL}${path === "/" ? "/" : path.replace(/\/?$/, "/")}`;
+}
+
 export default function SEO({ title, description, path, jsonLd }: SEOProps) {
-  const url = `${SITE_URL}${path}`;
+  const url = canonicalUrl(path);
 
   // index.html carries static copies of the preview tags for crawlers that don't run JS;
   // once React is up, Helmet owns them — drop the static copies so there are no duplicates.
