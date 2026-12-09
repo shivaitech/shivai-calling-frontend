@@ -1,4 +1,5 @@
 import type { SocialType } from "./types";
+import { httpsLink } from "../../../services/businessCardAPI";
 
 /**
  * Keeps a social entry's `username` and `url` in sync:
@@ -36,12 +37,12 @@ const safeDecode = (s: string) => {
   }
 };
 
-/** Parses what the user typed as a URL (adds https:// when missing). */
+/** Parses what the user typed as a URL (adds https:// when missing, repairs "https./", "https//"…). */
 function toUrl(raw: string): URL | null {
   const t = raw.trim();
   if (!t) return null;
   try {
-    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : `https://${t}`);
+    const u = new URL(httpsLink(t));
     return u.hostname.includes(".") ? u : null;
   } catch {
     return null;

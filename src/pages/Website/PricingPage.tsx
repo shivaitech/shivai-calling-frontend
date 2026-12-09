@@ -141,8 +141,8 @@ const PricingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F0F0F0] overflow-x-hidden">
       <SEO
-        title="ShivAI Pricing — Plans for AI Calling & Voice Agents"
-        description="ShivAI plans scale with your call volume, number of AI Employees, languages, and integrations. Request a custom quote and start with a free trial — no credit card required."
+        title="ShivAI Pricing – AI Employee & Voice Agent Plans"
+        description="ShivAI plans scale with your call volume, number of AI employees, languages, apps and integrations. Start with a free trial, no credit card required."
         path="/pricing"
         jsonLd={faqJsonLd}
       />

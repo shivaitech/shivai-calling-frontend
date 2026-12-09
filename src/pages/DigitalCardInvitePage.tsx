@@ -4,13 +4,13 @@ import { Check, ChevronDown, PenLine, QrCode as QrCodeIcon, Send, Sparkles } fro
 import { useInlineAuth } from "../hooks/useInlineAuth";
 import AuthModel from "../components/AuthModel";
 import SEO, { canonicalUrl } from "../components/SEO";
+import SiteLinksFooter from "./Website/seo/SiteLinksFooter";
 import Navbar from "./Website/Navbar";
 import CardView from "../ClientDashboard/apps/DigitalCard/CardView";
 import { sampleCard } from "../ClientDashboard/apps/DigitalCard/types";
 import samplePortrait from "../resources/images/sample-portrait.jpg";
 import heroImage from "../resources/images/digital-card-hero-ai.webp";
 import heroImageMobile from "../resources/images/digital-card-hero-ai-mobile.webp";
-import ShivAiLogo from "../resources/images/ShivaiLogo.svg";
 import { DIGITAL_CARD_CREATE, DIGITAL_CARD_HOME } from "./digitalCardRoutes";
 import QrPlayground from "../ClientDashboard/apps/DigitalCard/QrPlayground";
 import DigitalCardPricing from "./digitalCardPricing";
@@ -521,14 +521,7 @@ export default function DigitalCardInvitePage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 py-10">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-2">
-            <img src={ShivAiLogo} alt="ShivAI" className="h-6 w-auto" />
-          </a>
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} All rights reserved.</p>
-        </div>
-      </footer>
+      <SiteLinksFooter />
 
       <FloatingCreate onClick={create} />
       {chooser && <CreateChooser onIndividual={() => navigate(`${CREATE_ROUTE}${chooser.query}`)} onClose={closeChooser} />}

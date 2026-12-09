@@ -27,6 +27,7 @@ import GoogleCallback from "./components/GoogleCallback";
 import { saveLastRoute } from "./utils/homeRoute";
 import { DIGITAL_CARD_CREATE, DIGITAL_CARD_HOME } from "./pages/digitalCardRoutes";
 import { LEGAL_PATHS } from "./legal/company";
+import { SEO_PAGES } from "./pages/Website/seo/seoPageRoutes";
 
 const LEGAL_ALIASES = ["/privacy", "/privacy-policy", "/terms", "/cookies", "/grievance"];
 
@@ -52,6 +53,7 @@ const Landing = lazy(() => import("./pages/Website/Landing"));
 const Pricing = lazy(() => import("./pages/Website/PricingPage"));
 const FAQPage = lazy(() => import("./pages/Website/FAQPage"));
 const SolutionsPage = lazy(() => import("./pages/Website/SolutionsPage"));
+const SeoPage = lazy(() => import("./pages/Website/seo/SeoPage"));
 const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
 const CookieConsent = lazy(() => import("./components/CookieConsent"));
 const Sidebar = lazy(() => import("./components/Sidebar"));
@@ -247,6 +249,10 @@ function AppContent() {
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
+            {/* Feature + comparison pages (one template, content in pages/Website/seo) */}
+            {SEO_PAGES.map((p) => (
+              <Route key={p.path} path={p.path} element={<SeoPage />} />
+            ))}
 
             {/* Legal: Privacy Notice, Terms, Cookies, DPA, Calling rules, Grievance Redressal */}
             <Route path="/legal" element={<Navigate to={LEGAL_PATHS.privacy} replace />} />

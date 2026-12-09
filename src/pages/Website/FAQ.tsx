@@ -141,8 +141,9 @@ export const FAQ: React.FC<FAQProps> = ({ setAuthMode, setShowAuthModal }) => {
                 </button>
 
                 {/* Answer Content */}
-                {faq.isOpen && (
-                  <div className="px-6 pb-5 md:px-8 md:pb-6">
+                {/* Always rendered (hidden when closed) so search engines can read every answer. */}
+                {(
+                  <div hidden={!faq.isOpen} className="px-6 pb-5 md:px-8 md:pb-6">
                     <div className="border-t border-gray-100 pt-4">
                       <p className="text-gray-600 text-sm md:text-base leading-relaxed">
                         {faq.answer}

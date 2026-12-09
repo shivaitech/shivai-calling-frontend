@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import fs from "fs";
 import path from "path";
 import { DIGITAL_CARD_HOME } from "./src/pages/digitalCardRoutes";
+import { SEO_PAGES } from "./src/pages/Website/seo/seoPageRoutes";
 
 // Serve the standalone landing preview at its public URL during local development.
 function landingPreviewRoute(): Plugin {
@@ -142,9 +143,50 @@ function indexablePageFoldersPlugin(): Plugin {
   };
 }
 
+// Feature + comparison pages: a real <path>/index.html each (answers 200), carrying that page's
+// own title, description and canonical for crawlers that don't run JS. React takes over on load.
+function seoPagesPlugin(): Plugin {
+  const site = "https://www.callshivai.com";
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return {
+    name: "seo-pages",
+    apply: "build",
+    closeBundle() {
+      const outDir = path.resolve(__dirname, "dist");
+      const src = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+      const ogBlock = /(?:[ \t]*<meta data-static-og[^>]*\/>\r?\n?)+/;
+      const titleTag = /<title>[\s\S]*?<\/title>/;
+      if (!ogBlock.test(src) || !titleTag.test(src)) throw new Error("seo-pages: index.html tags not found");
+      for (const p of SEO_PAGES) {
+        const url = `${site}${p.path}/`;
+        const image = `${site}/og-shivai.jpg`;
+        const tags = [
+          `<link data-static-og rel="canonical" href="${url}" />`,
+          `<meta data-static-og name="description" content="${esc(p.description)}" />`,
+          `<meta data-static-og property="og:type" content="website" />`,
+          `<meta data-static-og property="og:site_name" content="ShivAI" />`,
+          `<meta data-static-og property="og:url" content="${url}" />`,
+          `<meta data-static-og property="og:title" content="${esc(p.title)}" />`,
+          `<meta data-static-og property="og:description" content="${esc(p.description)}" />`,
+          `<meta data-static-og property="og:image" content="${image}" />`,
+          `<meta data-static-og property="og:image:width" content="1600" />`,
+          `<meta data-static-og property="og:image:height" content="900" />`,
+          `<meta data-static-og name="twitter:card" content="summary_large_image" />`,
+          `<meta data-static-og name="twitter:title" content="${esc(p.title)}" />`,
+          `<meta data-static-og name="twitter:image" content="${image}" />`,
+        ].map((t) => `    ${t}`).join("\n");
+        const html = src.replace(ogBlock, `${tags}\n`).replace(titleTag, `<title>${esc(p.title)}</title>`);
+        const dir = path.join(outDir, ...p.path.split("/").filter(Boolean));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), html);
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), landingPreviewRoute(), landingPreviewSections(), versionFilePlugin(), digitalCardSharePagePlugin(), indexablePageFoldersPlugin()],
+  plugins: [react(), landingPreviewRoute(), landingPreviewSections(), versionFilePlugin(), digitalCardSharePagePlugin(), indexablePageFoldersPlugin(), seoPagesPlugin()],
   optimizeDeps: {
     include: ["lucide-react"],
   },

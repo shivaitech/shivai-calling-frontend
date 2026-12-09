@@ -166,8 +166,8 @@ const SolutionsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F0F0F0] overflow-x-hidden">
       <SEO
-        title="ShivAI Solutions — AI Calling for Every Industry"
-        description="See how ShivAI's AI voice agents handle sales, support, and appointment booking across healthcare, e-commerce, real estate, finance, hospitality, and more."
+        title="ShivAI Solutions – AI Employees for Every Industry"
+        description="See how ShivAI's AI employees handle sales, support and appointment booking for healthcare, retail, real estate, finance, hospitality, education and more."
         path="/solutions"
         jsonLd={jsonLd}
       />

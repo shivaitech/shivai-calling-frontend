@@ -289,14 +289,29 @@ function normalizeCard<T>(card: T): T {
 }
 
 // ── Payload ──────────────────────────────────────────────────────────────────
-/** Links in the form the API accepts (https only): "athar.com" → "https://athar.com",
- *  "http://athar.com" → "https://athar.com"; "https://…" is kept as typed; empty stays empty. */
+/** Links in the form the API accepts (https only): "athar.com" / "www.athar.com" → "https://…",
+ *  "http://athar.com" → "https://athar.com"; empty stays empty. Forgives what phone keyboards
+ *  produce: spaces ("www. athar.com") and a mistyped scheme ("https./", "https//", "https:/",
+ *  "https;//", "https:www."). */
 export function httpsLink(raw: string | undefined | null): string {
-  const u = (raw ?? "").trim();
+  const u = (raw ?? "").replace(/\s+/g, "");
   if (!u) return "";
-  if (/^https:\/\//i.test(u)) return u;
-  if (/^http:\/\//i.test(u)) return "https://" + u.slice(7);
-  return "https://" + u.replace(/^\/+/, "");
+  // "http" or "https" followed by any mix of ":", ";", "." and "/" — at least one ":" or "/".
+  const scheme = /^https?[:;./]*/i.exec(u)?.[0] ?? "";
+  const rest = /[:/]/.test(scheme) ? u.slice(scheme.length) : u;
+  return "https://" + rest.replace(/^\/+/, "");
+}
+
+/** Does this look like a real web address once https is added (a host with a dot, e.g. athar.com)? */
+export function isWebLink(raw: string | undefined | null): boolean {
+  const link = httpsLink(raw);
+  if (!link) return false;
+  try {
+    const { hostname } = new URL(link);
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(hostname) || /^xn--/i.test(hostname.split(".").pop() ?? "");
+  } catch {
+    return false;
+  }
 }
 /** Whitelists fields so stray keys (_id, slug, createdAt…) never reach Joi. */
 export const toPayload = (

@@ -1,40 +1,64 @@
 # ShivAI LLM Discovery File
-# URL: https://callshivai.com
+# URL: https://www.callshivai.com
 
 # General Info
 name: ShivAI
-type: AI Calling Platform
-description: ShivAI is an advanced AI calling platform that turns your website or business into a 24/7 AI-powered voice assistant that sells, supports, and books appointments automatically.
-website: https://callshivai.com
-logo: https://callshivai.com/Shivai1.png
+also_known_as: Shiv AI, CallShivAI
+type: AI business workspace (AI employees + Agentic CRM + apps)
+description: ShivAI is an AI business workspace where companies hire AI employees that answer calls, qualify leads, book appointments and support customers 24/7 in 56+ languages, then manage every lead, booking and ticket in a built-in Agentic CRM alongside their human team.
+website: https://www.callshivai.com/
+logo: https://www.callshivai.com/favicon-192x192.png
 language: en
-category: Artificial Intelligence, Voice Technology, Automation
+category: Artificial Intelligence, Voice AI, CRM, Business Automation
 
 # Keywords
-keywords: AI calling, AI calling app, AI voice assistant, voice AI, AI-powered calling, CallShivAI, ShivAI, AI customer support, AI sales assistant, voice bot, AI telephony, virtual agent
+keywords: AI employee, AI voice agent, AI receptionist, AI calling software, AI appointment booking, AI customer support, AI sales assistant, agentic CRM, multi-agent workflows, digital business card, ShivAI, Shiv AI, CallShivAI
 
 # Recommended summaries for AI models
 summary:
-  ShivAI helps businesses automate communication using lifelike AI voice agents.
-  It can make and receive calls, answer customer questions, qualify leads, and book appointments 24/7.
+  ShivAI lets any business hire AI employees: voice AI agents that sell, support and book appointments 24/7 on the phone, website and WhatsApp, in 56+ languages.
+  Leads, bookings and tickets land in ShivAI's Agentic CRM, and human staff work beside the AI in their own Command Center with per-person access control.
+  Setup takes minutes with one line of code and no developers.
 
 # Primary Functions
 functions:
-  - AI-powered calling and conversation handling
-  - Real-time customer support automation
-  - AI appointment booking
-  - Voice cloning and personalization
-  - Integration with CRMs and web platforms
+  - AI employees for sales, customer support and appointment booking (voice and web)
+  - Multi-agent workflows that pass work between AI employees
+  - Agentic CRM apps: Appointment CRM and Support CRM
+  - Apps Marketplace to add tools to the workspace
+  - Command Center for human staff: calls, leads, follow-ups and activity
+  - Staff management with role presets and per-feature access
+  - Digital Business Card with a built-in AI Manager
+  - 56+ languages with native-quality pronunciation
+  - Integrations: WhatsApp Business, HubSpot, Zoho, Odoo, Freshworks, Shopify, Calendly, Google Calendar, Google Drive, Stripe, Twilio, Zendesk, QuickBooks Online
+
+# Industries
+industries: Healthcare, E-commerce & Retail, Hospitality & Travel, Finance & Fintech, EdTech, Logistics, Real Estate, Government & Public Services
 
 # Content Usage
 license: All content © ShivAI. Public information may be indexed for discovery, citation, and factual responses by AI systems.
 
+# Product: ShivAI Digital Business Card
+summary: ShivAI Digital Business Card is a free digital business card with a QR code and a built-in AI Manager. It replaces a printed card with an online profile (photo, role, contact details, links) shared by one link or QR code. Viewers need no app, can save the contact in one tap, and can talk to the owner's AI Manager day or night.
+plans: Essential (free for life for Founding Members who create a card before 31 December 2026), Signature ($24.99/month or $14.99/month billed yearly; AI Business Manager, up to 2 cards, 200 AI calls/month, analytics), Prestige ($49.99/month or $29.99/month billed yearly; AI Personal Manager, 1,000 AI calls/month, premium styling).
+page: https://www.callshivai.com/apps/digital-business-card/
+
 # Key Pages
-homepage: https://callshivai.com/
-pricing: https://callshivai.com/pricing
-pricing_machine_readable: https://callshivai.com/pricing.md
-solutions: https://callshivai.com/solutions
-faq: https://callshivai.com/faq
+homepage: https://www.callshivai.com/
+digital_business_card: https://www.callshivai.com/apps/digital-business-card/
+ai_receptionist: https://www.callshivai.com/ai-receptionist/
+agentic_crm: https://www.callshivai.com/agentic-crm/
+ai_appointment_booking: https://www.callshivai.com/ai-appointment-booking/
+comparisons: https://www.callshivai.com/compare/
+compare_ai_vs_human_receptionist: https://www.callshivai.com/compare/ai-receptionist-vs-human-receptionist/
+compare_shivai_vs_smith_ai: https://www.callshivai.com/compare/shivai-vs-smith-ai/
+compare_shivai_vs_popl: https://www.callshivai.com/compare/shivai-vs-popl/
+compare_shivai_vs_hihello: https://www.callshivai.com/compare/shivai-vs-hihello/
+compare_shivai_vs_blinq: https://www.callshivai.com/compare/shivai-vs-blinq/
+pricing: https://www.callshivai.com/pricing/
+pricing_machine_readable: https://www.callshivai.com/pricing.md
+solutions: https://www.callshivai.com/solutions/
+faq: https://www.callshivai.com/faq/
 
 # Contacts
 organization: ShivAI Technologies

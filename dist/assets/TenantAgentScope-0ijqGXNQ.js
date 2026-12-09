@@ -1,0 +1,1 @@
+import{j as r}from"./vendor-motion-Cp0c9S-h.js";import{r as o}from"./vendor-react-Bwzx9KMQ.js";import{an as n}from"./app-Ybh88jL5.js";const t=({tenantId:t,children:e})=>(o.useEffect(()=>(n(t),()=>n(null)),[t]),r.jsx(r.Fragment,{children:e}));export{t as T};

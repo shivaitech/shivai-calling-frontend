@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Prevent browsers from caching this HTML file — stale index.html causes blank screen after deployments -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <!-- Google shows the site icon in search results: it wants /favicon.ico plus square sizes in multiples of 48px. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+
+    <!-- Preload critical above-the-fold assets -->
+    <link rel="preload" as="image" href="/assets/shiv-D3Go-VCq.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Non-blocking Google Fonts (replaces @import in CSS which blocks render) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" />
+    </noscript>
+
+    <!--
+      Title, description, canonical, and OG/Twitter tags are intentionally
+      NOT hardcoded here. Every route renders its own via the <SEO>
+      component (src/components/SEO.tsx, react-helmet-async) — including
+      Landing.tsx for "/" and "/landing". react-helmet-async only
+      dedupes tags it renders itself; a static tag here would sit
+      alongside Helmet's version instead of being replaced by it,
+      producing duplicate <meta name="description">/<meta property="og:*">
+      tags in the live DOM. This bare fallback title covers the brief
+      pre-hydration window and JS-disabled crawlers only.
+    -->
+    <title>ShivAI vs Smith.ai: AI Receptionist Comparison</title>
+
+    <!--
+      Link-preview tags for crawlers that do NOT run JavaScript (WhatsApp, Telegram,
+      Slack, iMessage…). Everything else gets its tags from <SEO>/react-helmet-async;
+      SEO.tsx removes these [data-static-og] copies after hydration so the live DOM
+      never has duplicates. og:image must be on www — the bare domain only redirects "/".
+    -->
+    <link data-static-og rel="canonical" href="https://www.callshivai.com/compare/shivai-vs-smith-ai/" />
+    <meta data-static-og name="description" content="ShivAI vs Smith.ai compared: AI employees or an answering service? Languages, pricing model, website visitors and a built-in CRM, side by side." />
+    <meta data-static-og property="og:type" content="website" />
+    <meta data-static-og property="og:site_name" content="ShivAI" />
+    <meta data-static-og property="og:url" content="https://www.callshivai.com/compare/shivai-vs-smith-ai/" />
+    <meta data-static-og property="og:title" content="ShivAI vs Smith.ai: AI Receptionist Comparison" />
+    <meta data-static-og property="og:description" content="ShivAI vs Smith.ai compared: AI employees or an answering service? Languages, pricing model, website visitors and a built-in CRM, side by side." />
+    <meta data-static-og property="og:image" content="https://www.callshivai.com/og-shivai.jpg" />
+    <meta data-static-og property="og:image:width" content="1600" />
+    <meta data-static-og property="og:image:height" content="900" />
+    <meta data-static-og name="twitter:card" content="summary_large_image" />
+    <meta data-static-og name="twitter:title" content="ShivAI vs Smith.ai: AI Receptionist Comparison" />
+    <meta data-static-og name="twitter:image" content="https://www.callshivai.com/og-shivai.jpg" />
+    <meta
+      name="keywords"
+      content="ShivAI, Shiv AI, CallShivAI, AI employee, AI voice agent, AI receptionist, AI calling software, agentic CRM, AI appointment booking, AI customer support, digital business card"
+    />
+
+    <!-- Site-wide identity (every route ships this shell). Page-specific data comes from <SEO jsonLd>. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.callshivai.com/#org",
+            "name": "ShivAI",
+            "alternateName": ["Shiv AI", "CallShivAI"],
+            "url": "https://www.callshivai.com/",
+            "logo": "https://www.callshivai.com/favicon-192x192.png",
+            "email": "hello@callshivai.com",
+            "sameAs": [
+              "https://www.linkedin.com/company/callshivai/",
+              "https://www.instagram.com/callshivai"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.callshivai.com/#website",
+            "name": "ShivAI",
+            "url": "https://www.callshivai.com/",
+            "publisher": { "@id": "https://www.callshivai.com/#org" }
+          }
+        ]
+      }
+    </script>
+    <!-- Google Analytics loads from src/legal/analytics.ts only after the visitor consents (DPDP Act s.6). -->
+
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/shiv-D3Go-VCq.webp"
+      fetchpriority="high"
+    />
+    <script type="module" crossorigin src="/assets/app-Ybh88jL5.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Bwzx9KMQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-Cp0c9S-h.js">
+    <link rel="modulepreload" crossorigin href="/assets/company-BNTqIkb2.js">
+    <link rel="stylesheet" crossorigin href="/assets/app-BuKERSWb.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script src="/widget4.js?agentId=69cb9f3d4abcb9c8391c7f08&userId=693fb0124d5cc875f895c273"></script>
+  </body>
+</html>

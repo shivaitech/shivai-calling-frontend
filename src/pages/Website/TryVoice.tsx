@@ -55,7 +55,7 @@ export default function TryVoice() {
           </div>
           <header className="flex flex-col items-center text-center max-w-4xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl">
             {/* Main Title */}
-            <h1
+            <h2
               id="main-heading"
               className="text-white text-wrap leading-[36px] lg:leading:[normal] lg:text-nowrap text-[26px] sm:text-[36px] md:text-[44px] lg:text-[56px] xl:text-[64px] mb-0 sm:mb-2 md:mb-6 lg:mb-6 px-2 md:px-4 lg:px-6"
               style={{
@@ -66,7 +66,7 @@ export default function TryVoice() {
               }}
             >
               Talk to ShivAI in Your Language
-            </h1>
+            </h2>
           </header>
 
 
