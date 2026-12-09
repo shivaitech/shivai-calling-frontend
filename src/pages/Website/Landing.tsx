@@ -36,6 +36,37 @@ function SectionSkeleton({ minHeight = "60vh", dark = false }: { minHeight?: str
   );
 }
 
+// Keep title/description in sync with the static fallback tags in index.html.
+const HOME_TITLE = "ShivAI – AI Employees That Answer Calls, Sell & Book 24/7";
+const HOME_DESCRIPTION =
+  "Hire AI employees that answer calls, qualify leads, book appointments and support customers 24/7 in 56+ languages, with a built-in Agentic CRM and apps. No code.";
+
+/** What ShivAI is, for Google and AI answer engines. Organization/WebSite live in index.html. */
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.callshivai.com/#app",
+  name: "ShivAI",
+  url: "https://www.callshivai.com/",
+  description: HOME_DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android",
+  image: "https://www.callshivai.com/og-shivai.jpg",
+  publisher: { "@id": "https://www.callshivai.com/#org" },
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free trial, no credit card required" },
+  featureList: [
+    "AI voice employees for sales, customer support and appointment booking",
+    "Answers calls and website visitors 24/7 in 56+ languages",
+    "Multi-agent workflows that hand work between AI employees",
+    "Agentic CRM: Appointment CRM and Support CRM",
+    "Apps Marketplace",
+    "Command Center workspace for human staff, with per-person access control",
+    "Digital Business Card with a built-in AI Manager",
+    "Integrations with WhatsApp Business, HubSpot, Zoho, Shopify, Calendly, Stripe, Twilio, Zendesk and Google Calendar",
+    "One-line website integration, no code",
+  ],
+};
+
 const Landing: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -164,9 +195,10 @@ const Landing: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F0F0F0] overflow-x-hidden">
       <SEO
-        title="Every Business Will Soon Hire an AI Employee. Meet ShivAI, Your First AI Hire."
-        description="Deploy AI employees that answer calls, qualify leads, book appointments, support customers and engage website visitors 24/7 using natural voice conversations—without writing code."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         path="/"
+        jsonLd={HOME_JSON_LD}
       />
       <Navbar
         setAuthMode={setAuthMode}
@@ -174,6 +206,8 @@ const Landing: React.FC = () => {
         showMobileMenu={showMobileMenu}
         setShowMobileMenu={setShowMobileMenu}
       />
+      {/* The hero's message is spread over per-breakpoint copies, so the page's one H1 lives here. */}
+      <h1 className="sr-only">ShivAI: your first AI employee. Sell, support and book 24/7.</h1>
       <section id="" className="">
         <Hero setAuthMode={setAuthMode} setShowAuthModal={setShowAuthModal} />
       </section>

@@ -33,6 +33,53 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Feature + comparison pages (src/pages/Website/seo/seoPageRoutes.ts) -->
+  <url>
+    <loc>https://www.callshivai.com/ai-receptionist/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/agentic-crm/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/ai-appointment-booking/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-popl/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-hihello/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-blinq/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-smith-ai/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/ai-receptionist-vs-human-receptionist/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+
   <!--
     /ai-employee, /about, /contact removed 2026-08-17: these routes
     redirect to / (see src/App.tsx) rather than serving dedicated

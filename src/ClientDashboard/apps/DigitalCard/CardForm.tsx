@@ -23,6 +23,7 @@ import {
 import type { ImageKind } from "./photo";
 import { CardData, EMAIL_LABELS, MAX_ADDITIONAL_EMAILS, MAX_ADDITIONAL_PHONES, PHONE_LABELS } from "./types";
 import type { CardEmail, CardHighlight, CardPhone, EmailLabel, PhoneLabel } from "../../../services/businessCardAPI";
+import { httpsLink, isWebLink } from "../../../services/businessCardAPI";
 import CountryCodeSelect from "./CountryCodeSelect";
 import SocialLinksEditor from "./SocialLinksEditor";
 import VenturesEditor from "./VenturesEditor";
@@ -595,7 +596,18 @@ export default function CardForm({
         <Field label="Website" error={err("website")}>
           <span className="icon-input">
             <Globe size={16} aria-hidden="true" />
-            <input value={form.website} placeholder="https://yourcompany.com" inputMode="url" onChange={(e) => set({ website: e.target.value })} />
+            <input
+              value={form.website}
+              placeholder="yourcompany.com"
+              // No type="url": the browser would reject "www.x.com" without https://.
+              inputMode="url"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              onChange={(e) => set({ website: e.target.value })}
+              // Shows the link as it will be saved ("www.x.com" → "https://www.x.com").
+              onBlur={() => isWebLink(form.website) && set({ website: httpsLink(form.website) })}
+            />
           </span>
         </Field>
       </FormSection>

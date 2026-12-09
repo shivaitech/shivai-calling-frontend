@@ -12,6 +12,11 @@ import toast from "react-hot-toast";
 
 const faqData = [
   {
+    question: "What is an AI employee?",
+    answer:
+      "An AI employee is a voice AI agent that does work a person would do on the phone or your website: answering calls, qualifying leads, booking appointments and supporting customers. ShivAI's AI employees work 24/7, speak 56+ languages and hand off to your team when needed.",
+  },
+  {
     question: "Is ShivAI a chatbot or a live agent?",
     answer:
       "Unlike chatbots, ShivAI uses real-time voice AI to hold natural conversations, capture intent, and take actions.",
@@ -34,7 +39,22 @@ const faqData = [
   {
     question: "Can ShivAI work alongside my human team?",
     answer:
-      "Absolutely. ShivAI answers and qualifies first, then escalates complex calls to your staff when needed.",
+      "Absolutely. ShivAI answers and qualifies first, then hands complex calls to your staff. Your team gets its own Command Center workspace for calls, leads and follow-ups, and you choose what each person can access.",
+  },
+  {
+    question: "Does ShivAI include a CRM?",
+    answer:
+      "Yes. ShivAI's Agentic CRM apps, Appointment CRM and Support CRM, record every lead, booking and ticket your AI employees handle, so your team can follow up from one place.",
+  },
+  {
+    question: "What apps and integrations does ShivAI offer?",
+    answer:
+      "The ShivAI Apps Marketplace adds ready-made tools to your workspace, such as Appointment CRM, Support CRM and the Digital Business Card. ShivAI also connects with WhatsApp Business, HubSpot, Zoho, Shopify, Calendly, Stripe, Twilio, Zendesk and Google Calendar.",
+  },
+  {
+    question: "Does ShivAI offer a digital business card?",
+    answer:
+      "Yes. The ShivAI Digital Business Card is a free digital business card with a QR code and a built-in AI Manager that talks to people who view your card, day or night.",
   },
   {
     question: "What happens if a caller speaks an unsupported language?",
@@ -136,8 +156,8 @@ const FAQPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F0F0F0] overflow-x-hidden">
       <SEO
-        title="ShivAI FAQ — Common Questions About AI Calling & Voice Agents"
-        description="Answers to common questions about ShivAI's AI voice agents: languages supported, call handling, setup time, security, and how it works alongside your team."
+        title="ShivAI FAQ – AI Employees, Voice Agents & Agentic CRM"
+        description="Answers about ShivAI's AI employees: languages, call handling, setup time, security, the Agentic CRM, apps, and how AI works alongside your team."
         path="/faq"
         jsonLd={faqJsonLd}
       />
@@ -166,8 +186,9 @@ const FAQPage: React.FC = () => {
                   {openId === i ? <Minus className="w-4 h-4 text-gray-600" /> : <Plus className="w-4 h-4 text-gray-600" />}
                 </div>
               </button>
-              {openId === i && (
-                <div className="px-6 pb-5">
+              {/* Always rendered (hidden when closed) so search engines can read every answer. */}
+              {(
+                <div hidden={openId !== i} className="px-6 pb-5">
                   <div className="border-t border-gray-100 pt-4">
                     <p className="text-gray-600 text-sm md:text-base leading-relaxed">{faq.answer}</p>
                   </div>

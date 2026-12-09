@@ -3,6 +3,7 @@ import type { CardData } from "./types";
 import { usernameProblem } from "./username";
 import { DESCRIPTION_MAX, ventureKind } from "./ventureKinds";
 import { payMethodProblem } from "./payMe";
+import { isWebLink } from "../../../services/businessCardAPI";
 
 /** The line under the name ("Job title, Company") fits 3 lines on the narrowest card at this length. */
 export const ROLE_MAX = 80;
@@ -56,7 +57,9 @@ export function validateCard(f: CardData, opts: { skipUsername?: boolean } = {})
     else if (p.phone_number.replace(/\D/g, "").length < 5) e[`additional_phones.${i}.phone_number`] = "That number looks too short";
   });
   if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Enter a valid email";
+  // https:// is added on save, so "www.yourcompany.com" or "yourcompany.com" is fine as typed.
   if (f.website.length > 500) e.website = "Website must be at most 500 characters";
+  else if (f.website.trim() && !isWebLink(f.website)) e.website = "Enter a website like yourcompany.com";
   f.social_media.forEach((s, i) => {
     if (s.url.length > 500) e[`social_media.${i}.url`] = "Max 500 characters";
     if (s.username.length > 100) e[`social_media.${i}.username`] = "Max 100 characters";

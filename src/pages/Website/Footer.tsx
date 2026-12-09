@@ -157,6 +157,20 @@ const Footer = () => {
                     Solutions
                   </a>
                 </li>
+                {/* Feature + comparison pages: linked from every page so search engines find and rank them. */}
+                {[
+                  { label: "AI Receptionist", href: "/ai-receptionist/" },
+                  { label: "Agentic CRM", href: "/agentic-crm/" },
+                  { label: "AI Appointment Booking", href: "/ai-appointment-booking/" },
+                  { label: "Digital Business Card", href: "/apps/digital-business-card/" },
+                  { label: "Compare ShivAI", href: "/compare/" },
+                ].map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="hover:text-white transition-colors">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 

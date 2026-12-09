@@ -1,25 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<!--
+  URLs must be the exact final address Google lands on: www host (the bare domain only
+  redirects "/") and a trailing slash (the host 301s "/path" to "/path/"). The namespace
+  must be http://, not https://, or Google rejects the whole file.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Core Pages -->
   <url>
-    <loc>https://callshivai.com/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://www.callshivai.com/</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://callshivai.com/pricing</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://www.callshivai.com/apps/digital-business-card/</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callshivai.com/solutions</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://www.callshivai.com/pricing/</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callshivai.com/faq</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://www.callshivai.com/solutions/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/faq/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Feature + comparison pages (src/pages/Website/seo/seoPageRoutes.ts) -->
+  <url>
+    <loc>https://www.callshivai.com/ai-receptionist/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/agentic-crm/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/ai-appointment-booking/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-popl/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-hihello/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-blinq/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/shivai-vs-smith-ai/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.callshivai.com/compare/ai-receptionist-vs-human-receptionist/</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>0.7</priority>
   </url>
 

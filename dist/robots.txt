@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap for search engines & AI crawlers
-Sitemap: https://callshivai.com/sitemap.xml
+Sitemap: https://www.callshivai.com/sitemap.xml
 
 # Directives for major AI crawlers
 User-agent: ChatGPT-User
@@ -24,7 +24,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-AI: https://callshivai.com/llm.txt
+AI: https://www.callshivai.com/llm.txt
 
 # Contact for indexing issues
-Host: callshivai.com
+Host: www.callshivai.com
