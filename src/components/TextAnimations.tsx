@@ -4,17 +4,17 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import * as React from "react";
 import { cn } from "../lib/utils";
 
-// Array of "Hello" in different languages with optimized sizing
-const greetings = [
-  { text: "Hello", language: "English" },
-  { text: "Ciao", language: "Italian" },
-  { text: "नमस्ते", language: "Hindi" },
-  { text: "Olá", language: "Portuguese" },
-  { text: "مرحبا", language: "Arabic" },
-  { text: "Hallo", language: "German" },
-  { text: "Hola", language: "Spanish" },
-  { text: "你好", language: "Chinese" },
+// Outcomes the hero headline cycles through, in order
+const words = [
+  "Revenue.",
+  "Productivity.",
+  "Efficiency.",
+  "Capacity.",
+  "Profitability.",
+  "Growth.",
 ];
+
+const WORD_DURATION_MS = 4000;
 
 // StaggeredFade Animation Component for Main Words
 type TextStaggeredFadeProps = {
@@ -31,23 +31,11 @@ export const StaggeredFade: React.FC<TextStaggeredFadeProps> = ({
     show: (i: number) => ({
       y: 0,
       opacity: 1,
-      transition: { delay: i * 0.15, duration: 0.8 },
+      transition: { delay: i * 0.07, duration: 0.8 },
     }),
   };
 
-  // Special handling for complex scripts like Hindi
-  const isHindi = /[\u0900-\u097F]/.test(text);
-  const isArabic = /[\u0600-\u06FF]/.test(text);
-  const isChinese = /[\u4E00-\u9FFF]/.test(text);
-
-  let letters;
-  if (isHindi || isArabic || isChinese) {
-    // For complex scripts, animate the whole word to preserve character integrity
-    letters = [text];
-  } else {
-    // For Latin scripts, use character-by-character animation
-    letters = Array.from(text);
-  }
+  const letters = Array.from(text);
 
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -78,7 +66,7 @@ export const StaggeredFade: React.FC<TextStaggeredFadeProps> = ({
   );
 };
 
-// Main TextAnimations Component with Multi-language Support
+// Hero headline: one word at a time, fading in letter by letter
 interface TextAnimationsProps {
   isMobile?: boolean;
   className?: string;
@@ -88,63 +76,30 @@ export function TextAnimations({
   isMobile = false,
   className = "",
 }: TextAnimationsProps) {
-  const [currentLanguageIndex, setCurrentLanguageIndex] = React.useState(0);
-  const [displayText, setDisplayText] = React.useState("Hello");
-  const [isMounted, setIsMounted] = React.useState(false);
+  const [wordIndex, setWordIndex] = React.useState(0);
 
   React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Multi-language fade animation with optimized timing
-  React.useEffect(() => {
-    if (!isMounted) return;
-
-    // Set the current text immediately
-    const currentGreeting = greetings[currentLanguageIndex];
-    setDisplayText(currentGreeting.text);
-
-    // Change to next language after 4 seconds
     const timeout = setTimeout(() => {
-      setCurrentLanguageIndex((prev) => (prev + 1) % greetings.length);
-    }, 4000);
+      setWordIndex((prev) => (prev + 1) % words.length);
+    }, WORD_DURATION_MS);
 
     return () => clearTimeout(timeout);
-  }, [isMounted, currentLanguageIndex]);
+  }, [wordIndex]);
 
-  // Dynamic text size with consistent height approach
-  const getTextSize = (text: string, isMobile: boolean) => {
-    const textLength = text.length;
+  // Every word shares one size, set so the widest ("Productivity.", about 5.7em)
+  // fits beside the rail on phones and clear of the portrait on desktop.
+  const textSizeClass = isMobile
+    ? "text-[clamp(32px,calc((100vw_-_104px)/5.8),72px)]"
+    : "text-[10vw] lg:text-[clamp(4rem,6.8vw,7rem)]";
 
-    if (isMobile) {
-      // Mobile sizes - more consistent sizing to prevent height jumps
-      if (textLength <= 5) return "text-[100px]"; // Short text like "Hello", "Ciao"
-      if (textLength <= 8) return "text-[90px]"; // Medium text like "Bonjour", "नमस्ते"
-      if (textLength <= 12) return "text-[80px]"; // Long text like "你好"
-      return "text-[50px]"; // Very long text like "السلام عليكم"
-    } else {
-      // Desktop sizes - more consistent scaling
-      if (textLength <= 5) return "text-[clamp(6rem,10vw,10rem)]"; // Short text
-      if (textLength <= 8) return "text-[clamp(5.5rem,9vw,9rem)]"; // Medium text
-      if (textLength <= 12) return "text-[clamp(5rem,8vw,8rem)]"; // Long text
-      return "text-[clamp(4.5rem,7vw,7rem)]"; // Very long text
-    }
-  };
-
-  const textSizeClass = getTextSize(displayText, isMobile);
-  
-  // Calculate consistent container height based on mobile/desktop
-  const containerHeight = isMobile ? "h-[120px]" : "h-[clamp(6rem,10vw,10rem)]";
-  
-  // Check if current text is Arabic for special positioning
-  const isCurrentTextArabic = /[\u0600-\u06FF]/.test(displayText);
+  const containerHeight = isMobile ? "h-[88px]" : "h-[clamp(6rem,10vw,10rem)]";
 
   return (
     <div className={cn("relative flex items-center", containerHeight)}>
       <AnimatePresence mode="wait">
-        <div key={currentLanguageIndex} className={cn("flex items-center", isCurrentTextArabic && "-ml-2")}>
+        <div key={wordIndex} className="flex items-center">
           <StaggeredFade
-            text={displayText}
+            text={words[wordIndex]}
             className={cn(
               "font-light text-[#333333] leading-none whitespace-nowrap m-0 p-0",
               textSizeClass,
