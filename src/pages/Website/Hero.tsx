@@ -13,6 +13,21 @@ interface HeroProps {
   setShowAuthModal?: (show: boolean) => void;
 }
 
+const RAIL_TEXT_CLASS =
+  "rotate-180 [writing-mode:vertical-rl] text-xs text-[#828282] tracking-[0.15em] font-light whitespace-nowrap";
+
+/** Vertical rail beside the hero. Reads bottom to top: HUMAN + AI — The Hybrid Enterprise. */
+const HeroRail: React.FC<{ className?: string }> = ({ className = "" }) => (
+  <div className={`absolute w-8 flex-col items-center gap-3 ${className}`}>
+    <span className={RAIL_TEXT_CLASS}>The Hybrid Enterprise</span>
+    <div className="w-px flex-1 min-h-0 bg-[#d1d1d1]" />
+    <span className={RAIL_TEXT_CLASS}>HUMAN + AI</span>
+  </div>
+);
+
+const TAGLINE =
+  "Where human ambition meets the scale of artificial intelligence.";
+
 const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -64,37 +79,14 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
   return (
     <div className="min-h-[620px] max-h-screen lg:min-h-[96vh] xs:min-h-screen relative mb-8 sm:mb-2 mt-14">
       <div className="relative px-4 sm:px-6 lg:px-8">
-        <div className="hidden md:flex absolute left-[4vw]   top-[6vh] bottom-0 w-8  h-[80vh] overflow-hidden gap-4 flex-col justify-between items-center ">
-          <div className="relative top-[65px]  -rotate-90 origin-center">
-            <span className="text-xs text-[#828282] tracking-[0.15em] font-light whitespace-nowrap">
-              The New Frontline
-            </span>
-          </div>
-          <div className="w-[1.3px] h-[50vh] top-[50px] left-[2px] relative bg-[#d1d1d1] origin-center" />
-          <div className="-rotate-90 origin-center">
-            <span className="text-xs -right-[15px] relative text-[#828282] tracking-[0.15em] font-light whitespace-nowrap">
-              2025
-            </span>
-          </div>
-        </div>
+        <HeroRail className="hidden md:flex left-[4vw] top-[8vh] h-[72vh]" />
 
         <motion.div className="relative z-10 pt-1 sm:pt-4 lg:pt-2">
           <div className="max-w-7xl mx-auto">
             <div className="lg:hidden md:hidden relative min-h-[620px] ">
               {/* Left vertical sidebar text */}
-              <div className="absolute left-0 top-1 bottom-0 w-8 overflow-hidden flex gap-4 flex-col justify-center items-center ">
-                <div className="relative -top-[52px] -rotate-90 origin-center">
-                  <span className="text-xs text-[#828282] tracking-[0.15em] font-light whitespace-nowrap">
-                    The New Frontline
-                  </span>
-                </div>
-                <div className="w-[2px] h-[38vh] bg-[#d1d1d1] origin-center" />
-                <div className="-rotate-90 origin-center">
-                  <span className="text-xs text-[#828282] tracking-[0.15em] font-light whitespace-nowrap">
-                    2025
-                  </span>
-                </div>
-              </div>
+              {/* The bottom offset keeps the rail clear of the portrait's shoulder, which scales with vw */}
+              <HeroRail className="flex left-0 top-9 bottom-[calc(23vw_+_56px)]" />
 
               {/* Main content area */}
               <div className="relative  dynamicHeight z-10 main_hero_mobile">
@@ -167,9 +159,9 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
 
                     <motion.p
                       variants={itemVariants}
-                      className="left-2 relative text-[11px] text-[#333333] font-normal leading-relaxed w-[80vw] -top-2"
+                      className="left-2 relative text-[13px] text-[#333333] font-normal leading-relaxed [text-wrap:balance] -top-2"
                     >
-                      ShivAI: your first AI employee Sell, Support, Book, 24/7.
+                      {TAGLINE}
                     </motion.p>
                   </motion.div>
                 </div>
@@ -300,9 +292,9 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
 
                     <motion.p
                       variants={itemVariants}
-                      className="left-2 relative text-[11px] text-[#333333] font-normal leading-relaxed w-[80vw] -top-2"
+                      className="left-2 relative text-[13px] text-[#333333] font-normal leading-relaxed [text-wrap:balance] -top-2"
                     >
-                      ShivAI: your first AI employee Sell, Support, Book, 24/7.
+                      {TAGLINE}
                     </motion.p>
                   </motion.div>
                 </div>
@@ -439,7 +431,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                       variants={itemVariants}
                       className="text-base text-[#333333] font-normal leading-relaxed max-w-2xl"
                     >
-                      ShivAI: your first AI employee Sell, Support, Book, 24/7.
+                      {TAGLINE}
                     </motion.p>
                   </motion.div>
                 </div>
@@ -529,9 +521,9 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
 
                   <motion.p
                     variants={itemVariants}
-                    className="text-lg text-[#828282] font-semibold max-w-md leading-relaxed text-nowrap"
+                    className="text-lg text-[#828282] font-semibold max-w-md leading-relaxed [text-wrap:balance]"
                   >
-                    — ShivAI: your first AI employee Sell, Support, Book, 24/7.
+                    {TAGLINE}
                   </motion.p>
                 </motion.div>
               </motion.div>
