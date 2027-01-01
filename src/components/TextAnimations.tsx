@@ -92,7 +92,7 @@ export function TextAnimations({
     ? "text-[clamp(32px,calc((100vw_-_104px)/5.8),72px)]"
     : "text-[10vw] lg:text-[clamp(4rem,6.8vw,7rem)]";
 
-  const containerHeight = isMobile ? "h-[88px]" : "h-[clamp(6rem,10vw,10rem)]";
+  const containerHeight = isMobile ? "h-[64px]" : "h-[clamp(6rem,10vw,10rem)]";
 
   return (
     <div className={cn("relative flex items-center", containerHeight)}>
@@ -101,7 +101,8 @@ export function TextAnimations({
           <StaggeredFade
             text={words[wordIndex]}
             className={cn(
-              "font-light text-[#333333] leading-none whitespace-nowrap m-0 p-0",
+              // Pull back the first letter's side bearing so it lines up with the text around it
+              "relative -left-[0.06em] font-light text-[#333333] leading-none whitespace-nowrap m-0 p-0",
               textSizeClass,
               className
             )}

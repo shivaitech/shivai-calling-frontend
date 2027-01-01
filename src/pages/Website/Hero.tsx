@@ -96,11 +96,11 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="flex gap-8 mb-2 justify-start"
+                    className="flex gap-8 justify-start"
                   >
                     <motion.div
                       variants={statsVariants}
-                      className="text-start relative -left-[6px]"
+                      className="text-start"
                     >
                       <motion.div
                         initial={{ scale: 0 }}
@@ -117,7 +117,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                       </motion.div>
                       <motion.div
                         variants={itemVariants}
-                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2 left-[15px]"
+                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2"
                       >
                         Conversations Powered
                       </motion.div>
@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                       </motion.div>
                       <motion.div
                         variants={itemVariants}
-                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2 left-[15.5px]"
+                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2"
                       >
                         Industries Usable
                       </motion.div>
@@ -153,13 +153,13 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                     animate="visible"
                     className="mb-6 text-start relative"
                   >
-                    <div className="mb-2 inline-block ml-1 mt-2">
+                    <div className="mb-2">
                       <TextAnimations isMobile={true} />
                     </div>
 
                     <motion.p
                       variants={itemVariants}
-                      className="left-2 relative text-[13px] text-[#333333] font-normal leading-relaxed [text-wrap:balance] -top-2"
+                      className="text-[clamp(13px,4.1vw,18px)] text-[#333333] font-normal leading-snug [text-wrap:balance]"
                     >
                       {TAGLINE}
                     </motion.p>
@@ -229,11 +229,11 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="flex gap-8 mb-2 justify-start"
+                    className="flex gap-8 justify-start"
                   >
                     <motion.div
                       variants={statsVariants}
-                      className="text-start relative -left-[6px]"
+                      className="text-start"
                     >
                       <motion.div
                         initial={{ scale: 0 }}
@@ -250,7 +250,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                       </motion.div>
                       <motion.div
                         variants={itemVariants}
-                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2 left-[15px]"
+                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2"
                       >
                         Conversations Powered
                       </motion.div>
@@ -272,7 +272,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                       </motion.div>
                       <motion.div
                         variants={itemVariants}
-                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2 left-[15.5px]"
+                        className="text-[11px] text-[#666]  text-nowrap font-extralight relative -top-2"
                       >
                         Industries Usable
                       </motion.div>
@@ -286,13 +286,13 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                     animate="visible"
                     className="mb-6 text-start relative"
                   >
-                    <div className="mb-2 inline-block ml-1 mt-2">
+                    <div className="mb-2">
                       <TextAnimations isMobile={true} />
                     </div>
 
                     <motion.p
                       variants={itemVariants}
-                      className="left-2 relative text-[13px] text-[#333333] font-normal leading-relaxed [text-wrap:balance] -top-2"
+                      className="text-[clamp(13px,4.1vw,18px)] text-[#333333] font-normal leading-snug [text-wrap:balance]"
                     >
                       {TAGLINE}
                     </motion.p>
@@ -438,7 +438,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
 
                 {/* Hero Image for medium screens */}
                 <motion.div
-                  className="absolute -right-[10%] w-[70vw] bottom-0  border-[#f0f0f0] border-2"
+                  className="absolute -right-[10%] w-[70vw] bottom-0"
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
                 >
@@ -461,7 +461,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="space-y-12"
+                className="relative z-10 space-y-12"
               >
                 {/* Statistics - Desktop */}
                 <motion.div
@@ -537,7 +537,7 @@ const Hero: React.FC<HeroProps> = ({ setAuthMode, setShowAuthModal }) => {
                 transition={{ duration: 1 }}
                 className="flex"
               >
-                <div className="absolute -bottom- xl:-bottom-30 w-[70vw] max-w-[80vw] md:-bottom-20 md:w-[58vw] -right-8 border-[#f0f0f0] border-2 ">
+                <div className="absolute -bottom- xl:-bottom-30 w-[70vw] max-w-[80vw] md:-bottom-20 md:w-[58vw] -right-8">
                     <motion.div
                     className="relative overflow-hidden bg-transparent"
                     >
